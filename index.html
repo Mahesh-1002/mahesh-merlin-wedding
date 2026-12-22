@@ -5,6 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CH. Mahesh & V. Merlin Sharon | Royal Wedding Invitation</title>
+  <link rel="preload" as="audio" href="anbil-avan.mp3">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -1774,6 +1775,11 @@
         musicStatus.innerText = "Tap to Play";
       });
     }
+
+    // Pre-buffer audio immediately so it plays with zero delay on first tap
+    window.addEventListener('DOMContentLoaded', () => {
+      if (audio) audio.load();
+    });
 
     // Attempt autoplay on page load, with first-interaction fallback if browser blocks it
     window.addEventListener('load', () => {
