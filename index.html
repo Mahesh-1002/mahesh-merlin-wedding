@@ -1775,6 +1775,21 @@
       });
     }
 
+    // Attempt autoplay on page load, with first-interaction fallback if browser blocks it
+    window.addEventListener('load', () => {
+      playMusic();
+    });
+
+    const startOnFirstInteraction = () => {
+      if (!isPlaying) playMusic();
+      document.removeEventListener('pointerdown', startOnFirstInteraction);
+      document.removeEventListener('touchstart', startOnFirstInteraction);
+      document.removeEventListener('keydown', startOnFirstInteraction);
+    };
+    document.addEventListener('pointerdown', startOnFirstInteraction, { once: true });
+    document.addEventListener('touchstart', startOnFirstInteraction, { once: true, passive: true });
+    document.addEventListener('keydown', startOnFirstInteraction, { once: true });
+
     function toggleMusic() {
       if (isPlaying) {
         audio.pause();
