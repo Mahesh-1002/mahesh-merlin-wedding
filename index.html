@@ -1316,6 +1316,42 @@
       margin: 12px auto 26px;
       background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 16' fill='none'%3E%3Cpath d='M4 8H56M84 8H136' stroke='%23c89d66' stroke-width='1' stroke-opacity='0.65'/%3E%3Cpath d='M70 2C72.5 5.5 76 8 76 8C76 8 72.5 10.5 70 14C67.5 10.5 64 8 64 8C64 8 67.5 5.5 70 2Z' fill='%23d93829' fill-opacity='0.75'/%3E%3Ccircle cx='59' cy='8' r='1.8' fill='%23c89d66'/%3E%3Ccircle cx='81' cy='8' r='1.8' fill='%23c89d66'/%3E%3C/svg%3E") center/contain no-repeat;
     }
+    .moments-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 720px) {
+      .moments-grid {
+        grid-template-columns: 1fr;
+        max-width: 340px;
+        margin-inline: auto;
+      }
+    }
+
+    .moment-card {
+      background: rgba(255, 250, 246, 0.92);
+      border: 1px solid rgba(212, 175, 55, 0.48);
+      border-radius: 140px 140px 22px 22px;
+      padding: 12px 12px 16px;
+      box-shadow: 0 14px 34px rgba(90, 40, 50, 0.12);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+
+    .moment-card:hover {
+      transform: perspective(900px) translateY(-8px) rotateX(4deg);
+      box-shadow: 0 22px 46px rgba(90, 40, 50, 0.18);
+    }
+
+    .moment-card img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      border-radius: 130px 130px 14px 14px;
+      display: block;
+    }
   </style>
 </head>
 
@@ -1469,6 +1505,20 @@
           <div class="time-num" id="seconds">00</div>
           <div class="time-label">Seconds</div>
         </div>
+      </div>
+    </section>
+
+    <!-- Our Moments Gallery -->
+    <section class="section-block reveal">
+      <h2 class="section-title">
+        <span class="en">Our Moments</span>
+        <span class="ta">நம் இனிய தருணங்கள்</span>
+      </h2>
+      <div class="gold-divider"></div>
+      <div class="moments-grid">
+        <div class="moment-card"><img src="plain.jpeg" alt="Mahesh and Merlin Sharon" loading="lazy"></div>
+        <div class="moment-card"><img src="real-cartoons.jpeg" alt="Mahesh and Merlin Sharon" loading="lazy"></div>
+        <div class="moment-card"><img src="plain-cartoons.jpeg" alt="Mahesh and Merlin Sharon" loading="lazy"></div>
       </div>
     </section>
 
